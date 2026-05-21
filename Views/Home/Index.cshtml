@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Smart Parking System";
+}
+
+<div class="container">
+    <div class="text-center mt-5">
+        <h1 class="display-3 fw-bold text-primary mb-3">
+            <i class="bi bi-car-front-fill"></i> Smart Parking System
+        </h1>
+        <p class="lead text-muted mb-5">Manage and book parking spots with ease</p>
+    </div>
+    
+    <div class="row g-4 mt-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-lg border-0 hover-card">
+                <div class="card-body text-center p-5">
+                    <div class="icon-circle bg-primary-subtle mb-4">
+                        <i class="bi bi-gear-fill fs-1 text-primary"></i>
+                    </div>
+                    <h3 class="card-title fw-bold mb-3">Admin Panel</h3>
+                    <p class="card-text text-muted mb-4">Manage parking spots, set pricing, and monitor availability</p>
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-primary btn-lg px-5">
+                        <i class="bi bi-arrow-right-circle"></i> Go to Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-lg border-0 hover-card">
+                <div class="card-body text-center p-5">
+                    <div class="icon-circle bg-success-subtle mb-4">
+                        <i class="bi bi-person-fill fs-1 text-success"></i>
+                    </div>
+                    <h3 class="card-title fw-bold mb-3">User Portal</h3>
+                    <p class="card-text text-muted mb-4">Browse available spots and book your parking instantly</p>
+                    <a asp-controller="User" asp-action="Index" class="btn btn-success btn-lg px-5">
+                        <i class="bi bi-arrow-right-circle"></i> Book Parking
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.2) !important;
+    }
+    .icon-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+</style>

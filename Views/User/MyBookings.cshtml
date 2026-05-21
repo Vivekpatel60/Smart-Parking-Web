@@ -1,0 +1,101 @@
+@model IEnumerable<smartparking.Models.Booking>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary"><i class="bi bi-list-check"></i> My Bookings</h2>
+        <a asp-action="Index" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Book Another Spot</a>
+    </div>
+    
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <i class="bi bi-inbox fs-1"></i>
+            <p class="mt-2">You have no bookings yet.</p>
+            <a asp-action="Index" class="btn btn-primary mt-2">Book Your First Spot</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th><i class="bi bi-p-square"></i> Spot</th>
+                                <th><i class="bi bi-person"></i> Name</th>
+                                <th><i class="bi bi-car-front"></i> Vehicle</th>
+                                <th><i class="bi bi-calendar"></i> Booking Time</th>
+                                <th><i class="bi bi-clock"></i> Hours</th>
+                                <th><i class="bi bi-currency-rupee"></i> Total Price</th>
+                                <th><i class="bi bi-tools"></i> Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var booking in Model)
+                            {
+                                <tr>
+                                    <td><span class="badge bg-primary fs-6">@booking.ParkingSpot.SpotNumber</span></td>
+                                    <td>@booking.UserName</td>
+                                    <td><strong>@booking.VehicleNumber</strong></td>
+                                    <td>@booking.BookingTime.ToString("g")</td>
+                                    <td><span class="badge bg-info">@booking.Hours hrs</span></td>
+                                    <td><span class="text-success fw-bold">₹@booking.TotalPrice</span></td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#cancelModal@(booking.Id)">
+                                            <i class="bi bi-x-circle"></i> Cancel
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Cancel Confirmation Modal -->
+                                <div class="modal fade" id="cancelModal@(booking.Id)" tabindex="-1" aria-labelledby="cancelModalLabel@(booking.Id)" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-danger text-white">
+                                                <h5 class="modal-title" id="cancelModalLabel@(booking.Id)">
+                                                    <i class="bi bi-exclamation-triangle"></i> Cancel Booking
+                                                </h5>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p class="mb-3">Are you sure you want to cancel this booking?</p>
+                                                <div class="card bg-light">
+                                                    <div class="card-body">
+                                                        <p class="mb-1"><strong>Spot:</strong> @booking.ParkingSpot.SpotNumber</p>
+                                                        <p class="mb-1"><strong>Vehicle:</strong> @booking.VehicleNumber</p>
+                                                        <p class="mb-0"><strong>Amount:</strong> ₹@booking.TotalPrice</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                                    <i class="bi bi-arrow-left"></i> No, Keep It
+                                                </button>
+                                                <form asp-action="CancelBooking" asp-route-id="@booking.Id" method="post" style="display:inline;">
+                                                    <button type="submit" class="btn btn-danger">
+                                                        <i class="bi bi-check-circle"></i> Yes, Cancel Booking
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        cursor: pointer;
+    }
+</style>

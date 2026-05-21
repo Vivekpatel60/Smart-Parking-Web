@@ -1,0 +1,61 @@
+================================================================================
+                    SMART PARKING MANAGEMENT SYSTEM
+                         PowerPoint Presentation
+================================================================================
+
+SLIDE 1: SMART PARKING SYSTEM
+================================================================================
+Title: Smart Parking Management System
+
+• Web-based parking management system
+• Technology: ASP.NET Core MVC 8.0
+• Two modules: Admin & User
+• Real-time spot availability
+• Automatic price calculation
+
+
+SLIDE 2: WHAT IS IT?
+================================================================================
+Title: Project Overview
+
+• Online parking booking system
+• Find and book parking spots
+• Manage parking spaces digitally
+• Real-time availability tracking
+
+
+SLIDE 3: USER FEATURES
+================================================================================
+Title: User Module Features
+
+• View available parking spots
+• Book parking online
+• Enter vehicle details
+• Auto price calculation
+• Cancel bookings
+
+
+SLIDE 4: ADMIN FEATURES
+================================================================================
+Title: Admin Module Features
+
+• Add new parking spots
+• Edit spot details
+• Delete spots
+• View all bookings
+• Manage pricing
+
+
+SLIDE 5: TECHNOLOGY USED
+================================================================================
+Title: Technology Stack
+
+• ASP.NET Core 8.0
+• Entity Framework Core
+• In-Memory Database
+• Bootstrap for UI
+• MVC Architecture
+
+================================================================================
+                              END OF PRESENTATION
+================================================================================

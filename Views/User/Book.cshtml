@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Book Parking Spot";
+    var spot = ViewBag.Spot as smartparking.Models.ParkingSpot;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3><i class="bi bi-calendar-check"></i> Book Parking Spot @spot.SpotNumber</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info text-center">
+                        <i class="bi bi-currency-rupee fs-4"></i>
+                        <p class="mb-0"><strong>Price:</strong> ₹@spot.PricePerHour per hour</p>
+                    </div>
+    
+                    <form asp-action="Book" asp-route-id="@spot.Id" method="post">
+                        <div class="mb-3">
+                            <label for="userName" class="form-label"><i class="bi bi-person"></i> Your Name</label>
+                            <input type="text" name="userName" class="form-control form-control-lg" placeholder="Enter your name" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="vehicleNumber" class="form-label"><i class="bi bi-car-front"></i> Vehicle Number</label>
+                            <input type="text" name="vehicleNumber" class="form-control form-control-lg" placeholder="e.g., MH 01 AB 1234" required />
+                        </div>
+                        <div class="mb-4">
+                            <label for="hours" class="form-label"><i class="bi bi-clock"></i> Number of Hours</label>
+                            <input type="number" name="hours" class="form-control form-control-lg" min="1" value="1" required />
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle"></i> Confirm Booking
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
